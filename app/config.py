@@ -41,6 +41,11 @@ class ConfigManager:
                 base_url="https://patents.google.com",
                 api_key=None
             ),
+            "espacenet": ProviderConfig(
+                name="espacenet",
+                base_url="https://worldwide.espacenet.com",
+                api_key=None
+            ),
             "epo_ops": ProviderConfig(
                 name="epo_ops",
                 base_url=os.getenv("EPO_OPS_BASE", "https://ops.epo.org"),

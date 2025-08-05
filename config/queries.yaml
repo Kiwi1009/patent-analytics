@@ -5,62 +5,71 @@ effects:
   - key: production_efficiency
     title: Production Efficiency
     keywords:
-      include: ["\"production efficiency\"", productivity, "\"process optimization\"", throughput, "\"cycle time reduction\"", "\"takt time\"", bottleneck, OEE]
-      ai: ["\"artificial intelligence\"", "\"machine learning\"", AI]
+      ai_core: "artificial intelligence"
+      include: ["production efficiency", "process optimization", "throughput", "cycle time reduction", "takt time", "bottleneck", "OEE"]
+      short: ["production efficiency", "process optimization"]
     cpcs: ["G05B", "G06F", "G06N"]
 
   - key: labor_cost_reduction
     title: Labor Cost Reduction
     keywords:
-      include: ["\"labor cost\"", "\"workforce cost\"", "\"labor saving\"", automation, "\"reduce manual labor\"", "\"lights-out manufacturing\"", "\"unmanned shift\""]
-      ai: ["\"artificial intelligence\"", "\"machine learning\"", AI]
+      ai_core: "artificial intelligence"
+      include: ["labor cost", "labor saving", "workforce cost", "reduce manual labor", "lights-out manufacturing", "unmanned shift", "automation"]
+      short: ["labor cost", "labor saving", "automation"]
     cpcs: ["G05B", "G06F", "G06N"]
 
   - key: error_reduction
     title: Error Reduction
     keywords:
-      include: ["\"error reduction\"", "\"defect reduction\"", "\"fault reduction\"", "\"mistake proof\"", "\"poka-yoke\"", "\"first pass yield\"", "\"false positive\"", "\"false negative\""]
-      ai: ["\"artificial intelligence\"", "\"machine learning\"", AI]
+      ai_core: "artificial intelligence"
+      include: ["error reduction", "defect reduction", "poka-yoke", "mistake proof", "first pass yield", "false positive", "false negative"]
+      short: ["error reduction", "defect reduction", "poka-yoke"]
     cpcs: ["G05B", "G06F", "G06N"]
 
   - key: quality_improvement
     title: Quality Improvement
     keywords:
-      include: ["\"quality improvement\"", "\"quality control\"", "\"quality assurance\"", "\"in-line inspection\"", "\"visual inspection\"", AOI, SPC]
-      ai: ["\"artificial intelligence\"", "\"machine learning\"", AI, "\"computer vision\""]
+      ai_core: "artificial intelligence"
+      include: ["quality control", "quality assurance", "inline inspection", "automated optical inspection", "computer vision", "SPC"]
+      short: ["quality control", "inline inspection", "automated optical inspection"]
     cpcs: ["G05B", "G06F", "G06N"]
 
   - key: flexibility_customization
     title: Production Flexibility & Customization
     keywords:
-      include: ["\"production flexibility\"", "\"flexible manufacturing\"", "\"mass customization\"", "\"adaptive production\"", reconfiguration, "\"adaptive control\""]
-      ai: ["\"artificial intelligence\"", "\"machine learning\"", AI, "\"generative design\""]
+      ai_core: "artificial intelligence"
+      include: ["flexible manufacturing", "mass customization", "adaptive production", "reconfiguration", "adaptive control", "generative design"]
+      short: ["flexible manufacturing", "mass customization"]
     cpcs: ["G05B", "G06F", "G06N"]
 
   - key: innovation_acceleration
     title: Innovation Acceleration
     keywords:
-      include: ["\"innovation acceleration\"", "\"rapid prototyping\"", "\"reduce development time\"", "\"generative design\"", "\"time-to-market\"", "\"design space exploration\""]
-      ai: ["\"artificial intelligence\"", "\"machine learning\"", AI, LLM]
-    cpcs: ["G06F", "G06N"]
+      ai_core: "artificial intelligence"
+      include: ["rapid prototyping", "generative design", "time-to-market", "design space exploration", "LLM"]
+      short: ["rapid prototyping", "generative design"]
+    cpcs: ["G06F", "G06N", "G05B"]
 
   - key: knowledge_management
     title: Knowledge Management
     keywords:
-      include: ["\"knowledge management\"", "\"knowledge capture\"", "\"knowledge base\"", "\"expert system\"", copilot]
-      ai: ["\"artificial intelligence\"", "\"machine learning\"", AI, RAG]
-    cpcs: ["G06F", "G06N"]
+      ai_core: "artificial intelligence"
+      include: ["knowledge management", "expert system", "retrieval-augmented generation", "copilot"]
+      short: ["knowledge management", "expert system"]
+    cpcs: ["G06F", "G06N", "G05B"]
 
   - key: safety_risk_mitigation
-    title: Safety and Risk Mitigation
+    title: Safety & Risk Mitigation
     keywords:
-      include: [safety, "\"risk mitigation\"", "\"accident prevention\"", "\"hazard detection\"", LOTO, "\"near-miss\""]
-      ai: ["\"artificial intelligence\"", "\"machine learning\"", AI, "\"anomaly detection\""]
+      ai_core: "artificial intelligence"
+      include: ["risk mitigation", "hazard detection", "anomaly detection", "lockout tagout", "near-miss"]
+      short: ["risk mitigation", "hazard detection", "anomaly detection"]
     cpcs: ["G05B", "G06F", "G06N"]
 
   - key: energy_resource_optimization
-    title: Energy and Resource Optimization
+    title: Energy & Resource Optimization
     keywords:
-      include: ["\"energy efficiency\"", "\"energy optimization\"", "\"resource optimization\"", "\"reduce waste\"", "\"sustainable manufacturing\"", "\"resource efficiency\""]
-      ai: ["\"artificial intelligence\"", "\"machine learning\"", AI]
+      ai_core: "artificial intelligence"
+      include: ["energy efficiency", "resource optimization", "reduce waste", "sustainable manufacturing", "resource efficiency"]
+      short: ["energy efficiency", "resource optimization", "reduce waste"]
     cpcs: ["G05B", "G06F"] 

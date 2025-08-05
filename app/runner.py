@@ -9,8 +9,9 @@ from .config import ConfigManager
 from .model import EffectResult, QueryRequest
 from .query_builder import QueryBuilder
 from .export import Exporter
-from .providers import PatentsViewProvider, GooglePatentsProvider
-from .providers.google_patents import build_query as gp_build_query, build_url as gp_build_url
+from .providers import PatentsViewProvider, GooglePatentsProvider, EspacenetProvider
+from .providers.google_patents import build_keyword_only_query, build_gp_url
+from .providers.espacenet import build_smart_query
 
 
 class PatentAnalyticsRunner:
@@ -45,6 +46,8 @@ class PatentAnalyticsRunner:
             return PatentsViewProvider(provider_config)
         elif provider_name == "google_patents":
             return GooglePatentsProvider(provider_config)
+        elif provider_name == "espacenet":
+            return EspacenetProvider(provider_config)
         else:
             raise ValueError(f"Unsupported provider: {provider_name}")
     
@@ -92,11 +95,15 @@ class PatentAnalyticsRunner:
                     # 取得前10名權利人
                     assignees = provider.top_assignees(query, top_n=10)
                     
-                    # 構建 Google Patents 查詢字串（以供人工核對）
-                    eff_kw = effect.keywords.include
-                    ai_kw = effect.keywords.ai or ["artificial intelligence", "machine learning", "AI"]
-                    gp_query = gp_build_query(eff_kw, ai_kw, query.cpc, query.from_year)
-                    gp_url = gp_build_url(gp_query)
+                    # 產生「Google Patents：關鍵字最小組」查詢（到頁面用左側勾 CPC/日期）
+                    ai_term = getattr(effect.keywords, 'ai_core', 'artificial intelligence')
+                    # 若 yaml 有 keywords.short 就用，否則 fallback 到 include 前 2~3 個詞
+                    effect_short = getattr(effect.keywords, 'short', None) or effect.keywords.include[:3]
+                    gp_keyword_only = build_keyword_only_query(ai_term, effect_short)
+                    gp_keyword_url = build_gp_url(gp_keyword_only)
+
+                    # 產生 Espacenet Smart search（含 CPC 與日期，可直接貼）
+                    esp_query = build_smart_query(ai_term, effect_short, query.cpc, query.from_year)
                     
                     # 建立結果
                     result = EffectResult(
@@ -104,8 +111,9 @@ class PatentAnalyticsRunner:
                         effect_title=effect.title,
                         total_count=total_count,
                         assignees=assignees,
-                        google_query=gp_query,
-                        google_url=gp_url
+                        google_query=gp_keyword_only,
+                        google_url=gp_keyword_url,
+                        espacenet_query=esp_query
                     )
                     
                     self.logger.info(f"Completed {effect.title}: {total_count} patents, {len(assignees)} assignees")

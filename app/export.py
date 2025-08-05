@@ -39,7 +39,8 @@ class Exporter:
                         'assignee': assignee.assignee,
                         'count': assignee.count,
                         'google_query': result.google_query,
-                        'google_url': result.google_url
+                        'google_url': result.google_url,
+                        'espacenet_query': result.espacenet_query
                     })
                     
                     if not data:
@@ -52,7 +53,8 @@ class Exporter:
                             'assignee': 'No data',
                             'count': 0,
                             'google_query': result.google_query,
-                            'google_url': result.google_url
+                            'google_url': result.google_url,
+                            'espacenet_query': result.espacenet_query
                         }]
                     
                     df = pd.DataFrame(data)
@@ -80,6 +82,7 @@ class Exporter:
                     'count': 0,
                     'google_query': result.google_query,
                     'google_url': result.google_url,
+                    'espacenet_query': result.espacenet_query,
                     'error_message': result.error_message
                 })
             else:
@@ -94,6 +97,7 @@ class Exporter:
                         'count': assignee.count,
                         'google_query': result.google_query,
                         'google_url': result.google_url,
+                        'espacenet_query': result.espacenet_query,
                         'error_message': ''
                     })
         

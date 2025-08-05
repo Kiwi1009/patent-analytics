@@ -5,7 +5,9 @@ from datetime import datetime
 
 class Keywords(BaseModel):
     include: List[str] = Field(description="主要關鍵字列表")
-    ai: List[str] = Field(description="AI相關關鍵字列表")
+    ai: Optional[List[str]] = Field(default=None, description="AI相關關鍵字列表")
+    ai_core: Optional[str] = Field(default="artificial intelligence", description="核心AI關鍵字")
+    short: Optional[List[str]] = Field(default=None, description="簡短關鍵字列表（用於Google Patents）")
 
 
 class EffectItem(BaseModel):
@@ -32,8 +34,9 @@ class EffectResult(BaseModel):
     effect_title: str = Field(description="功效項目標題")
     total_count: int = Field(description="專利總數")
     assignees: List[AssigneeResult] = Field(description="前10名權利人")
-    google_query: str = Field(description="Google Patents查詢字串")
-    google_url: str = Field(description="Google Patents查詢URL")
+    google_query: str = Field(description="Google Patents關鍵字查詢字串")
+    google_url: str = Field(description="Google Patents關鍵字查詢URL")
+    espacenet_query: Optional[str] = Field(default="", description="Espacenet Smart search查詢字串")
     error_message: Optional[str] = Field(default=None, description="錯誤訊息")
 
 
